@@ -1,0 +1,46 @@
+name: host-heartbeat
+
+# 外部心跳：从 GitHub 托管 runner 探测本机公网入口。
+# 连续 2 次失败才开 issue 并 assign，恢复后自动评论 + 关闭。
+on:
+  schedule:
+    - cron: '2,17,32,47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: host-heartbeat
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 恢复失败计数
+        uses: actions/cache/restore@v4
+        with:
+          path: state
+          key: hb-state-${{ github.run_id }}
+          restore-keys: |
+            hb-state-
+
+      - name: 探测并处置
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          TARGET: https://game.qpmstudio.dpdns.org/
+          ASSIGNEE: DevenWen
+        run: bash scripts/probe.sh
+
+      - name: 保存失败计数
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state
+          key: hb-state-${{ github.run_id }}
