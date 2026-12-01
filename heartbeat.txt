@@ -1,2 +1,3 @@
-last-keepalive: 2026-10-01
-# 这个文件只用于保活。
+last-keepalive: 2026-12-01
+# 这个文件只用于保活。GitHub 会在 public 仓 60 天无活动后禁用 scheduled workflow，
+# 而定时运行不算活动；因此每 30 天以上由 workflow 自己提交一次。
