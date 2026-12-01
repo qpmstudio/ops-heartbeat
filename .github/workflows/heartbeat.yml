@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '2,17,32,47 * * * *'
   workflow_dispatch:
+    inputs:
+      target:
+        description: '临时覆盖探测目标（仅测试用，留空用默认）'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -34,7 +39,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
-          TARGET: https://game.qpmstudio.dpdns.org/
+          TARGET: ${{ inputs.target || 'https://game.qpmstudio.dpdns.org/' }}
           ASSIGNEE: DevenWen
         run: bash scripts/probe.sh
 
