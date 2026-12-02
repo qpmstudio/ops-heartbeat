@@ -1,5 +1,9 @@
 # ops-heartbeat
 
+> **2026-12-02 按用户要求停用；不是故障，不要修复。**
+> workflow `host-heartbeat` 现在是 `disabled_manually`，没有任何 scheduled run；
+> 用户决定暂不实现外部心跳。要恢复必须先问用户，不要自行 enable 或"修好"它。
+
 从 **GitHub 托管的 runner**（不在被监控的主机上）每 15 分钟探测一次
 `https://game.qpmstudio.dpdns.org/`，用来发现主机硬停机这类"没有告警的死亡"。
 
